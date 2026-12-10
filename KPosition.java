@@ -1,0 +1,32 @@
+
+import java.util.Scanner;
+
+public class KPosition {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] a = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        int k = sc.nextInt();
+        k = k % n;
+
+        int[] result = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            result[i] = a[(i + k) % n];
+        }
+
+        System.out.println("After left rotation:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(result[i] + " ");
+        }
+
+        sc.close();
+    }
+}
